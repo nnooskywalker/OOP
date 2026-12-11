@@ -1,0 +1,25 @@
+1. Class tersebut melanggar SRP(Single Responsibility Principle) dan     ISP(Interface Segregation Principle)
+
+alasan : 
+a. Class SmartBulb melanggar ISP karena memiliki lebih dari 1 tujuan.
+   Seharusnya SmartBulb hanya memiliki tugas untuk turnOn dan turnoff saja.
+
+solusi : Buat class baru untuk method connectWifi(), playMusic(), printDocument(), scanDocument(), dan recordVideo();
+
+b. Class SmartBulb melanggar ISP karena class tersebut memaksa untuk mengimplements method connectWifi(), playMusic(), printDocument(), scanDocument(), dan recordVideo() yang seharusnya tidak diperlukan.
+
+solusi : pisah Interface
+
+
+2. Class tersebut melanggar OCP (Open Closed Principle)
+
+alasan : karena jika ada negara / country baru harus selalu edit class tersebut
+
+solusi : buat class baru untuk setiap country dan interface calculateTask di setiap class tersebut. Sehingga pada class TaxCalculator hanya menerima country saja tanpa harus edit di class tersebut.
+
+3. Class tersebut melanggar DIP(Dependency Inversion Principle)
+
+alasan : Karena class CheckoutService bergantung pada concrete class StripePayment. Sehingga jika ada payment baru harus edit class tersebut.
+
+solusi : Buat Interface untuk menampung segala jenis payment dan pada class CheckoutService tinggal memanggil payment yang mengimplements interface tersebut.
+
